@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+/public/
+/verification/
+/node_modules/

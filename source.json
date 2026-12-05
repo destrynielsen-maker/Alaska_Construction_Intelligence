@@ -1,0 +1,31 @@
+{
+  "state": "AK",
+  "issuer": "City and Borough of Juneau",
+  "county": "City and Borough of Juneau",
+  "attribution": "City and Borough of Juneau Civic Access public permit search",
+  "source_url": "https://cityandboroughofjuneauak-energovweb.tylerhost.net/apps/selfservice#/search",
+  "adapter": "juneau_civic_access",
+  "id_field": "CaseNumber",
+  "date_field": "IssueDate",
+  "date_format": "iso",
+  "date_timezone": "America/Juneau",
+  "window_days": 30,
+  "fields": {
+    "address": "SourceSiteAddress",
+    "city": "SourceSiteCity",
+    "permit_type": "CaseType",
+    "project_name": "SourceProjectName",
+    "source_status": "CaseStatus"
+  },
+  "scope": "New residential and commercial building permits from the City and Borough of Juneau Civic Access guest search with an explicit official issue date and issued or complete source status. Covers the City and Borough of Juneau. Repair, remodel, utility, right-of-way, trade and legacy conversion rows are excluded.",
+  "classification_field": "CaseType",
+  "classification_by_value": {
+    "Residential - NEW": "RESIDENTIAL",
+    "Commercial - NEW": "COMMERCIAL"
+  },
+  "excluded_ids": ["BLD20260830","ROW20260085","UTL2003-00191"],
+  "control": {
+    "id": "BLD20260848",
+    "date": "2026-11-12"
+  }
+}

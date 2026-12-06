@@ -6,13 +6,13 @@
   "source_url": "https://cityandboroughofjuneauak-energovweb.tylerhost.net/apps/selfservice#/search",
   "status": "successful",
   "freshness": "fresh",
-  "last_attempt_at": "2026-12-05T22:41:22+00:00",
-  "last_successful_refresh": "2026-12-05T22:41:22+00:00",
+  "last_attempt_at": "2026-12-06T14:41:30+00:00",
+  "last_successful_refresh": "2026-12-06T14:41:30+00:00",
   "latest_official_record_date": "2026-12-02",
   "latest_collected_record_date": "2026-12-02",
-  "coverage_start": "2026-11-06",
-  "coverage_end": "2026-12-05",
-  "collected_count": 8,
+  "coverage_start": "2026-11-07",
+  "coverage_end": "2026-12-06",
+  "collected_count": 7,
   "retained_count": 8,
   "limitation": "New residential and commercial building permits from the City and Borough of Juneau Civic Access guest search with an explicit official issue date and issued or complete source status. Covers the City and Borough of Juneau. Repair, remodel, utility, right-of-way, trade and legacy conversion rows are excluded."
 }

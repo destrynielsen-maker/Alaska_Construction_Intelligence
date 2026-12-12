@@ -25,3 +25,17 @@ Pages republishes those reviewed observations alongside the existing Alaska
 dashboard. The separate planning CSV and JSON carry agency case numbers and
 page-level evidence. A reviewer adds new editions. The scheduled workflow
 validates and republishes the accepted file.
+
+# City of Wasilla land-use approval intake
+
+The [Wasilla Planning Commission archive](https://cityofwasilla.civicweb.net/Portal/MeetingInformation.aspx?Id=5002)
+publishes administrative approval ledgers in its meeting packets. Compare each administrative subtotal,
+permit ID and administrative decision date before appending a reviewed packet to
+`data/wasilla-planning-intake.json`. Record its printed date window, PDF SHA-256 and log page.
+Preserve prior ledgers and a blank site when the City omits it.
+
+The separate planning exports include residential, subdivision and commercial approvals. The intake
+reconciles all administrative rows before leaving temporary signs and temporary uses out of the exports.
+Commercial tenant approvals can concern existing buildings. The dashboard reports the reviewed windows.
+The City land-use program has a separate scope from Borough decisions and structural permits.
+The scheduled workflow republishes reviewed packets without fetching new editions.

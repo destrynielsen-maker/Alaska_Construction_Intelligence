@@ -16,6 +16,7 @@ from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo
 
 import planning_reports
+import wasilla_reports
 
 
 USER_AGENT = "Construction Intelligence public building permit collector"
@@ -102,8 +103,9 @@ def write_csv_reader(path, title, *, link_planning_evidence=False):
             base, _, page = evidence.rpartition("#")
             if not re.fullmatch(r"page=[1-9]\d*", page) or re.search(r"[\x00-\x20]", evidence):
                 continue
+            validator = wasilla_reports if row.get("issuer") == wasilla_reports.ISSUER else planning_reports
             try:
-                planning_reports.validate_source(base)
+                validator.validate_source(base)
             except ValueError:
                 continue
             visible = escape(evidence, quote=False)
@@ -400,7 +402,10 @@ def publish(public, data, config, rows, health):
     intake = load_json(Path(__file__).with_name("data") / "ketchikan-planning-intake.json", {})
     months, planning = planning_reports.load_observations(intake["reports"])
     planning_health = planning_reports.source_health(intake, months, planning)
-    sources = [health, planning_health]
+    wasilla_intake = load_json(Path(__file__).with_name("data") / "wasilla-planning-intake.json", {})
+    wasilla = wasilla_reports.load_observations(wasilla_intake["reports"])
+    sources = [health, planning_health, wasilla_reports.source_health(wasilla_intake, wasilla)]
+    planning = sorted(planning + wasilla, key=lambda row: (row["activity_date"], row["key"]), reverse=True)
     snapshot = {
         "schema_version": 1,
         "state": config["state"],
@@ -420,12 +425,13 @@ def publish(public, data, config, rows, health):
     write_csv(public / "data" / "permits.csv", PERMIT_FIELDS, rows)
     write_csv(public / "data" / "source-health.csv", HEALTH_FIELDS, sources)
     dump_json(public / "data" / "planning.json", {
-        "schema_version": 1, "state": "AK", "reviewed_at": intake["reviewed_at"],
-        "report_months": sorted(months), "observations": planning,
+        "schema_version": 1, "state": "AK",
+        "reviewed_at": max(intake["reviewed_at"], wasilla_intake["reviewed_at"]),
+        "report_months": sorted({row["report_month"] for row in planning}), "observations": planning,
     })
     write_csv(public / "data" / "planning.csv", planning_reports.FIELDS, planning)
     write_csv_reader(
-        public / "data" / "planning.csv", "Ketchikan Gateway Borough planning cases",
+        public / "data" / "planning.csv", "Alaska planning cases and land-use approvals",
         link_planning_evidence=True,
     )
     write_csv_reader(public / "data" / "permits.csv", f"{config['issuer']} issued building permits")

@@ -175,8 +175,9 @@
       details.append(textNode('summary', `${source.issuer} · ${state[source.status] || 'Collection status unavailable'}`));
       const list = document.createElement('dl');
       const facts = [
-        ['Scope', source.record_kind === 'building_permit' ? 'Building permits' : 'Reported issuer scope'],
-        ['Latest official issue', source.latest_official_record_date], ['Freshness', source.freshness],
+        ['Scope', source.record_kind === 'building_permit' ? 'Building permits' : 'Planning activity'],
+        [source.record_kind === 'building_permit' ? 'Latest official issue' : 'Latest official planning date',
+          source.latest_official_record_date], ['Freshness', source.freshness],
         ['Last attempt', source.last_attempt_at], ['Last success', source.last_successful_refresh],
         ['Retained records', source.retained_count], ['Coverage start', source.coverage_start],
         ['Coverage end', source.coverage_end], ['Coverage', source.limitation]

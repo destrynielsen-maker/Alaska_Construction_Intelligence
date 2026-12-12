@@ -35,6 +35,11 @@ jobs:
           npm install --ignore-scripts --no-save --package-lock=false playwright@1.62.1
       - name: Test replay and failure behavior
         run: python -m unittest discover -s tests -v
+      - name: Verify the reviewed Wasilla packet versions
+        if: github.head_ref == 'feat/wasilla-reviewed-planning-approvals' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          WASILLA_OFFICIAL_REPLAY: '1'
+        run: python -m unittest discover -s tests -p test_wasilla_reports.py -v
       - name: Verify official control and reconcile output
         run: python collect.py --acceptance --data "$RUNNER_TEMP/permit-data" --public "$RUNNER_TEMP/permit-public"
 
@@ -132,4 +137,5 @@ jobs:
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as output:
               for source in payload['sources']:
                   status, date = source['status'], source['latest_official_record_date']
-                  output.write(f"- {source['issuer']} {status}. Latest official issue {date}.\n")
+                  label = 'issue date' if source['record_kind'] == 'building_permit' else 'planning date'
+                  output.write(f"- {source['issuer']} {status}. Latest official {label} {date}.\n")

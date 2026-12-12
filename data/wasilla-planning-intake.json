@@ -1,0 +1,93 @@
+{
+  "reviewed_at": "2026-12-12T01:26:00+00:00",
+  "reports": [
+    {
+      "meeting_date": "2026-10-27",
+      "window_start": "2026-09-16",
+      "window_end": "2026-10-20",
+      "source_url": "https://cityofwasilla.civicweb.net/document/148421",
+      "sha256": "53cf69f6aa53c1f4f02a4827b539bd97f443f9d1db1a5b122330ed3d93f69037",
+      "pages": 31,
+      "log_page": 21,
+      "total": 9,
+      "subtotals": {
+        "Commercial less than or equal to 10,000 SF GFA": 1,
+        "Commercial Tenant": 5,
+        "Duplex": 1,
+        "Subdivision": 1,
+        "Temporary Use": 1
+      },
+      "approvals": [
+        ["AP26-000116", "2026-09-24", "Commercial less than or equal to 10,000 SF GFA", "101 W Parks Hwy"],
+        ["AP26-000120", "2026-09-28", "Commercial Tenant", "851 E Westpoint Dr Unit 306"],
+        ["AP26-000124", "2026-10-14", "Commercial Tenant", "527 W Parks Hwy"],
+        ["AP26-000125", "2026-10-16", "Commercial Tenant", "390 E Railroad Ave"],
+        ["AP26-000113", "2026-09-16", "Commercial Tenant", "1630 W Vaunda Ave"],
+        ["AP26-000115", "2026-10-14", "Commercial Tenant", "322 N Boundary St"],
+        ["AP26-000118", "2026-09-28", "Duplex", "2080 S Endeavor St"],
+        ["AP26-000109", "2026-09-24", "Subdivision", "490 E Railroad Ave"],
+        ["AP26-000121", "2026-10-05", "Temporary Use", "1255 E Palmer Wasilla Hwy"]
+      ]
+    },
+    {
+      "meeting_date": "2026-11-10",
+      "window_start": "2026-10-21",
+      "window_end": "2026-11-03",
+      "source_url": "https://cityofwasilla.civicweb.net/document/148619",
+      "sha256": "a45955e251f0206917f4186374aa20eada88fe9753e09f5a6de7680576b1e16f",
+      "pages": 29,
+      "log_page": 23,
+      "total": 3,
+      "subtotals": {
+        "Commercial Tenant": 1,
+        "Signs, Temporary": 1,
+        "Temporary Use": 1
+      },
+      "approvals": [
+        ["AP26-000127", "2026-10-28", "Commercial Tenant", "2301 E Sun Mountain Ave"],
+        ["AP26-000126", "2026-10-23", "Signs, Temporary", "2341 E Sun Mountain Ave"],
+        ["AP26-000128", "2026-11-02", "Temporary Use", "721 E Westpoint Dr"]
+      ]
+    },
+    {
+      "meeting_date": "2026-11-24",
+      "window_start": "2026-11-04",
+      "window_end": "2026-11-17",
+      "source_url": "https://cityofwasilla.civicweb.net/document/149017",
+      "sha256": "cc129f217856bb0a1acd5d06a402fc2bf6c9340ee8950ec02562a6da5acfbbeb",
+      "pages": 17,
+      "log_page": 11,
+      "total": 4,
+      "subtotals": {
+        "Commercial Tenant": 2,
+        "Temporary Use": 2
+      },
+      "approvals": [
+        ["AP26-000130", "2026-11-09", "Commercial Tenant", "231 E Swanson Ave 27"],
+        ["AP26-000131", "2026-11-13", "Commercial Tenant", "1351 W Nugget Cir"],
+        ["AP26-000129", "2026-11-09", "Temporary Use", "1400 E Wasilla Shops Cir"],
+        ["AP26-000132", "2026-11-16", "Temporary Use", "125 W Riley Ave"]
+      ]
+    },
+    {
+      "meeting_date": "2026-12-08",
+      "window_start": "2026-11-18",
+      "window_end": "2026-12-01",
+      "source_url": "https://cityofwasilla.civicweb.net/document/149237",
+      "sha256": "4f6f50451868ace8f7e0c2155e54fabd4193d6118a5024518b4fe489da044ee1",
+      "pages": 32,
+      "log_page": 25,
+      "total": 3,
+      "subtotals": {
+        "Commercial Tenant": 1,
+        "Single Family Dwelling (SFD)": 1,
+        "Temporary Use": 1
+      },
+      "approvals": [
+        ["AP26-000134", "2026-11-18", "Commercial Tenant", "290 N Yenlo St"],
+        ["AP26-000136", "2026-12-01", "Single Family Dwelling (SFD)", ""],
+        ["AP26-000133", "2026-11-18", "Temporary Use", "290 N Yenlo St"]
+      ]
+    }
+  ]
+}

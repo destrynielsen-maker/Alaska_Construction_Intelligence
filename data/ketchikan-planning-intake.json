@@ -1,0 +1,35 @@
+{
+  "reviewed_at": "2026-12-11T17:21:00-07:00",
+  "reports": [
+    {
+      "report_month": "2026-10",
+      "source_url": "https://www.kgbak.us/DocumentCenter/View/17011",
+      "sha256": "fc75d37a5c7688212692b42431a1c8ad8e94f544a45899cd284b370fc8f0110b",
+      "pages": 3,
+      "case_count": 10,
+      "cases": [
+        ["26-043", "2026-10-13", "commission_meeting", "Reconsideration of a major parking variance for a four-story mixed-use building.", "2334 Tongass Ave, City of Ketchikan", "Reconsideration approved. Rehearing scheduled for November 10, 2026.", 1],
+        ["26-046", "2026-10-13", "commission_meeting", "Amendment to the Borough 2035 Comprehensive Plan and Future Land Use Map.", "Borough-wide", "Postponed indefinitely", 1],
+        ["26-048", "2026-10-13", "commission_meeting", "Conditional use permit for a triplex.", "3441/3443 Arnold Ave, City of Ketchikan", "CUP approved", 1],
+        ["26-049", "2026-10-13", "commission_meeting", "Conditional use permit and setback variance for a new public utility building.", "6525 Roosevelt Drive, Ketchikan Gateway Borough", "CUP and variance approved", 1],
+        ["26-051", "2026-10-13", "commission_meeting", "Major variance for an existing carport to remain within a side yard setback.", "637 South Point Higgins Rd, Ketchikan Gateway Borough", "Variance approved", 1],
+        ["26-052", "2026-10-13", "commission_meeting", "Preliminary plat for seven lots and a remainder tract with a right-of-way dedication.", "Southeast terminus of Bucey Avenue, City of Ketchikan", "Conditions pending", 1],
+        ["26-040", "2026-10-13", "commission_meeting", "Final plat to create two tracts from Tract B, Emerald Forest Subdivision Phase V.", "Western side of Misty Mountain Road, Ketchikan Gateway Borough", "Final plat approved", 1],
+        ["26-047", "2026-10-07", "administrative_decision", "Minor plat alteration to adjust lot lines between lots 2, 11 and 12, Rocky Point Subdivision.", "10305 and 10309 A/B Rocky Point Drive and 10200 block of North Tongass Highway, Ketchikan Gateway Borough", "Approved. Expiration December 21, 2026.", 2],
+        ["26-053", "2026-10-15", "administrative_decision", "Minor plat alteration to adjust lot lines between lots 48, 49 and 50, Nordstrom Subdivision.", "Northwest end of Nordstrom Drive, City of Ketchikan", "Approved. Expiration December 29, 2026.", 2],
+        ["26-054", "2026-10-15", "administrative_decision", "Minor plat alteration to create two lots from lot 5, Betton View Subdivision.", "Mile 17 of North Tongass Highway, Ketchikan Gateway Borough", "Approved. Expiration December 29, 2026.", 2]
+      ]
+    },
+    {
+      "report_month": "2026-11",
+      "source_url": "https://public.destinyhosted.com/ketchdocs/2026/ASSY/20261214_1745/10983_Planning%20Permits%20and%20Case%20Activity%20Report%20%E2%80%93%20November%202026.pdf",
+      "sha256": "5bd5a8fb15cca135504b4ca64bd9ba6df3957d8a404d71d121341b460de4fe8d",
+      "pages": 2,
+      "case_count": 2,
+      "cases": [
+        ["26-043", "2026-11-10", "commission_meeting", "Rehearing of a major parking variance for a four-story mixed-use building.", "2334 Tongass Ave, City of Ketchikan", "Conditions pending", 1],
+        ["26-055", "2026-11-10", "commission_meeting", "Preliminary plat to create two tracts.", "4400–4600 blocks of South Tongass Highway, Ketchikan Gateway Borough", "Conditions pending final plat submission", 1]
+      ]
+    }
+  ]
+}

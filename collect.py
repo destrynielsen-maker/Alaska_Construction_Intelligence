@@ -15,6 +15,8 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo
 
+import planning_reports
+
 
 USER_AGENT = "Construction Intelligence public building permit collector"
 FORMULA_PREFIXES = ("=", "+", "-", "@", "＝", "＋", "－", "＠")
@@ -376,6 +378,10 @@ def write_feeds(folder, config, rows, source):
 
 
 def publish(public, data, config, rows, health):
+    intake = load_json(Path(__file__).with_name("data") / "ketchikan-planning-intake.json", {})
+    months, planning = planning_reports.load_observations(intake["reports"])
+    planning_health = planning_reports.source_health(intake, months, planning)
+    sources = [health, planning_health]
     snapshot = {
         "schema_version": 1,
         "state": config["state"],
@@ -385,15 +391,21 @@ def publish(public, data, config, rows, health):
     health_snapshot = {
         "schema_version": 1,
         "generated_at": health["last_attempt_at"],
-        "sources": [health],
-        "source_health": [health],
+        "sources": sources,
+        "source_health": sources,
     }
     dump_json(data / "permits.json", snapshot)
     dump_json(data / "source-health.json", health)
     dump_json(public / "data" / "permits.json", snapshot)
     dump_json(public / "data" / "sources.json", health_snapshot)
     write_csv(public / "data" / "permits.csv", PERMIT_FIELDS, rows)
-    write_csv(public / "data" / "source-health.csv", HEALTH_FIELDS, [health])
+    write_csv(public / "data" / "source-health.csv", HEALTH_FIELDS, sources)
+    dump_json(public / "data" / "planning.json", {
+        "schema_version": 1, "state": "AK", "reviewed_at": intake["reviewed_at"],
+        "report_months": sorted(months), "observations": planning,
+    })
+    write_csv(public / "data" / "planning.csv", planning_reports.FIELDS, planning)
+    write_csv_reader(public / "data" / "planning.csv", "Ketchikan Gateway Borough planning cases")
     write_csv_reader(public / "data" / "permits.csv", f"{config['issuer']} issued building permits")
     write_csv_reader(public / "data" / "source-health.csv", f"{config['issuer']} source health")
     write_feeds(public / "feeds", config, rows, health["source_url"])

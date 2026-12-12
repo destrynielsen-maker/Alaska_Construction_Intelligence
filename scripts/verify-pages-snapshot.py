@@ -11,6 +11,7 @@ from urllib.request import Request, urlopen
 REQUIRED = {
     'index.html', 'data/permits.json', 'data/permits.csv',
     'data/sources.json', 'data/source-health.csv',
+    'data/planning.json', 'data/planning.csv', 'data/planning.csv.html',
     'feeds/new-construction.xml', 'feeds/single-family.xml',
     'feeds/multifamily.xml', 'feeds/commercial.xml', 'feeds/top-opportunities.xml',
 }

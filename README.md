@@ -12,3 +12,16 @@ The first collector covers City and Borough of Juneau. New residential and comme
 Read source health for the latest official issue date, last collection attempt, and last successful refresh. The dashboard shows issuer-level coverage. Stable identities use state, issuing jurisdiction, and the official permit number.
 
 Pull requests run read-only source checks. Production runs persist retained data and report collection failures without clearing history.
+# Ketchikan Gateway Borough planning report intake
+
+The [Borough planning index](https://www.kgbak.us/1215/Planning-Activity-Reports)
+links monthly PDF reports. Review the commission and administrative case table
+against each PDF edition. Append the reviewed observations to
+`data/ketchikan-planning-intake.json` with the report URL, PDF SHA-256, page
+count and reconciled case count. Keep earlier editions when a case is updated.
+Meeting and administrative decision dates retain their distinct meanings.
+
+Pages republishes those reviewed observations alongside the existing Alaska
+dashboard. The separate planning CSV and JSON carry agency case numbers and
+page-level evidence. A reviewer adds new editions. The scheduled workflow
+validates and republishes the accepted file.

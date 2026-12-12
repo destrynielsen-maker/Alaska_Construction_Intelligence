@@ -40,6 +40,11 @@ jobs:
         env:
           WASILLA_OFFICIAL_REPLAY: '1'
         run: python -m unittest discover -s tests -p test_wasilla_reports.py -v
+      - name: Verify the reviewed Mat-Su minutes versions
+        if: github.head_ref == 'matsu-reviewed-platting' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          MATSU_OFFICIAL_REPLAY: '1'
+        run: python -m unittest discover -s tests -p test_matsu_platting.py -v
       - name: Verify official control and reconcile output
         run: python collect.py --acceptance --data "$RUNNER_TEMP/permit-data" --public "$RUNNER_TEMP/permit-public"
 

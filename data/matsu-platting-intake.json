@@ -1,0 +1,172 @@
+{
+  "reviewed_at": "2026-12-12T03:43:53+00:00",
+  "reports": [
+    {
+      "meeting_date": "2026-11-25",
+      "source_url": "https://matsugov.us/docs/meetings/25248/AB-Minutes-112526.pdf",
+      "sha256": "83447938e635696f4a132933c034088d0c959274bf458db1486e6b137e271bea",
+      "pages": 3,
+      "case_count": 3,
+      "cases": [
+        [
+          "2026-097",
+          "Willow House 1 Phase 2",
+          "City of Wasilla, south of W Riley Avenue",
+          "subdivision",
+          2,
+          8,
+          1,
+          1
+        ],
+        [
+          "2026-114",
+          "Doyle Subdivision",
+          "Big Lake, north of W Big Lake Lodge Road",
+          "subdivision",
+          2,
+          10,
+          2,
+          2
+        ],
+        [
+          "2026-116",
+          "MEA McRae",
+          "Meadow Lakes, north of W Buttercup Drive",
+          "lot_line_elimination",
+          1,
+          6,
+          2,
+          3
+        ]
+      ]
+    },
+    {
+      "meeting_date": "2026-12-02",
+      "source_url": "https://matsugov.us/docs/meetings/25253/Minutes-120226.PDF",
+      "sha256": "ba81aff8719eb540e4825ab71c2b2616bcce2d3e7e7abf15a4c06e128b919dbd",
+      "pages": 6,
+      "case_count": 9,
+      "cases": [
+        [
+          "2026-119",
+          "Loon Song Addition No. 2",
+          "Meadow Lakes, east of N Fritz Kalmbach Drive",
+          "subdivision",
+          2,
+          6,
+          1,
+          1
+        ],
+        [
+          "2026-120",
+          "Allie Cats Wilds",
+          "Big Lake, west of Jade Lake",
+          "subdivision",
+          2,
+          7,
+          1,
+          2
+        ],
+        [
+          "2026-123",
+          "Brotherton",
+          "Big Lake Community Council, west of N Meadow Lakes Loop and N Pittman Road",
+          "subdivision",
+          3,
+          7,
+          2,
+          2
+        ],
+        [
+          "2026-124",
+          "Wares Haven",
+          "Buffalo Mine/Soapstone, south of East Hermann Avenue",
+          "subdivision",
+          2,
+          6,
+          2,
+          3
+        ],
+        [
+          "2026-126",
+          "Campus Cottrel RSB B2 L26-27",
+          "Gateway, east of S Trunk Road",
+          "lot_line_elimination",
+          1,
+          5,
+          3,
+          3
+        ],
+        [
+          "2026-127",
+          "Siltwater Woods",
+          "South Knik River, north of S Old Glenn Highway",
+          "lot_line_elimination",
+          1,
+          5,
+          3,
+          4
+        ],
+        [
+          "2026-128",
+          "Triple Crown Estates RSB B2 L15",
+          "Butte, north of S Bodenburg Loop",
+          "subdivision",
+          2,
+          7,
+          4,
+          4
+        ],
+        [
+          "2026-129",
+          "Thein's Woods",
+          "Big Lake, north of W Susitna Parkway",
+          "subdivision",
+          3,
+          6,
+          4,
+          5
+        ],
+        [
+          "2026-131",
+          "G & G Fields",
+          "Meadow Lakes, west of N Overview Drive",
+          "subdivision",
+          4,
+          6,
+          5,
+          5
+        ]
+      ]
+    },
+    {
+      "meeting_date": "2026-12-09",
+      "source_url": "https://matsugov.us/docs/meetings/25254/Minutes-120926.pdf",
+      "sha256": "77b19624ae8c02fba69823c1029269aa9bc40edc594c479827eef4fd881f1574",
+      "pages": 2,
+      "case_count": 2,
+      "cases": [
+        [
+          "2026-125",
+          "Feral Acres",
+          "Buffalo Mine/Soapstone, south of E Soapstone Road",
+          "subdivision",
+          2,
+          7,
+          1,
+          1
+        ],
+        [
+          "2026-130",
+          "FE K9 Estates",
+          "Petersville, south of Safari Lake",
+          "subdivision",
+          3,
+          7,
+          1,
+          2
+        ]
+      ]
+    }
+  ]
+}

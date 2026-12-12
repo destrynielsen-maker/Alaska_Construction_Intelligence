@@ -85,7 +85,8 @@ class WasillaPlanningTests(unittest.TestCase):
             observations = collect.load_json(public / "data" / "planning.json", {})["observations"]
             with (public / "data" / "planning.csv").open(newline="", encoding="utf-8") as handle:
                 self.assertEqual(list(csv.DictReader(handle)), observations)
-            self.assertEqual(len(observations), 25)
+            self.assertEqual([row for row in observations if row["issuer"] == wasilla_reports.ISSUER],
+                             wasilla_reports.load_observations(self.reports))
             self.assertEqual([row for row in observations if row["issuer"] == planning_reports.ISSUER], borough_baseline)
             reader = (public / "data" / "planning.csv.html").read_text(encoding="utf-8")
             home = (public / "index.html").read_text(encoding="utf-8")

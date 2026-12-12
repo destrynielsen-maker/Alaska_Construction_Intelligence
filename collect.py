@@ -16,6 +16,7 @@ from xml.etree import ElementTree as ET
 from zoneinfo import ZoneInfo
 
 import planning_reports
+import matsu_platting
 import wasilla_reports
 
 
@@ -103,7 +104,8 @@ def write_csv_reader(path, title, *, link_planning_evidence=False):
             base, _, page = evidence.rpartition("#")
             if not re.fullmatch(r"page=[1-9]\d*", page) or re.search(r"[\x00-\x20]", evidence):
                 continue
-            validator = wasilla_reports if row.get("issuer") == wasilla_reports.ISSUER else planning_reports
+            validators = {wasilla_reports.ISSUER: wasilla_reports, matsu_platting.ISSUER: matsu_platting}
+            validator = validators.get(row.get("issuer"), planning_reports)
             try:
                 validator.validate_source(base)
             except ValueError:
@@ -404,8 +406,13 @@ def publish(public, data, config, rows, health):
     planning_health = planning_reports.source_health(intake, months, planning)
     wasilla_intake = load_json(Path(__file__).with_name("data") / "wasilla-planning-intake.json", {})
     wasilla = wasilla_reports.load_observations(wasilla_intake["reports"])
-    sources = [health, planning_health, wasilla_reports.source_health(wasilla_intake, wasilla)]
-    planning = sorted(planning + wasilla, key=lambda row: (row["activity_date"], row["key"]), reverse=True)
+    matsu_intake = load_json(Path(__file__).with_name("data") / "matsu-platting-intake.json", {})
+    matsu = matsu_platting.load_observations(matsu_intake["reports"])
+    sources = [
+        health, planning_health, wasilla_reports.source_health(wasilla_intake, wasilla),
+        matsu_platting.source_health(matsu_intake, matsu),
+    ]
+    planning = sorted(planning + wasilla + matsu, key=lambda row: (row["activity_date"], row["key"]), reverse=True)
     snapshot = {
         "schema_version": 1,
         "state": config["state"],
@@ -426,7 +433,7 @@ def publish(public, data, config, rows, health):
     write_csv(public / "data" / "source-health.csv", HEALTH_FIELDS, sources)
     dump_json(public / "data" / "planning.json", {
         "schema_version": 1, "state": "AK",
-        "reviewed_at": max(intake["reviewed_at"], wasilla_intake["reviewed_at"]),
+        "reviewed_at": max(intake["reviewed_at"], wasilla_intake["reviewed_at"], matsu_intake["reviewed_at"]),
         "report_months": sorted({row["report_month"] for row in planning}), "observations": planning,
     })
     write_csv(public / "data" / "planning.csv", planning_reports.FIELDS, planning)

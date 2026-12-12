@@ -5,7 +5,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 const root = process.env.PERMIT_REPO_ROOT || path.resolve(__dirname, '..');
 
-async function dashboard(records) {
+async function dashboard(records, hash = '', sources = []) {
   class Node {
     constructor(tag = 'div') { this.tagName = tag.toUpperCase(); this.children = []; this.events = {}; this.dataset = {}; this.value = ''; this.style = {}; }
     set textContent(value) { this.text = String(value); this.children = []; }
@@ -19,12 +19,12 @@ async function dashboard(records) {
   const get = id => { if (!nodes.has(id)) nodes.set(id, new Node()); return nodes.get(id); };
   get('sort').value = 'newest';
   const geographic = {city: '', enabled: false, records: [], clear() { this.city = ''; }, setRecords(value) { this.records = value; }, matches(record) { return !this.city || record.city === this.city; }};
-  const window = {};
+  const window = {location: {hash}, addEventListener() {}};
   let details, exported;
   const context = vm.createContext({window, document: {getElementById: get, createElement: tag => new Node(tag)}, URL, Intl, Blob,
     PermitGeography: {mount: () => { geographic.enabled = true; return geographic; }},
     fetch: async url => ({ok: true, json: async () => url === 'data/permits.json'
-      ? {generated_at: '2026-12-12T12:00:00Z', permits: records} : {generated_at: '2026-12-12T12:00:00Z', sources: []}})});
+      ? {generated_at: '2026-12-12T12:00:00Z', permits: records} : {generated_at: '2026-12-12T12:00:00Z', sources}})});
   vm.runInContext(fs.readFileSync(path.join(root, 'dashboard-assets/permit-ui-v1.js'), 'utf8'), context);
   context.PermitUI = {...window.PermitUI, installDetails: getter => { details = getter; }, downloadCsv: (filename, headers, rows) => { exported = {filename, headers, rows}; }};
   vm.runInContext(fs.readFileSync(path.join(root, 'dashboard-assets/issued-dashboard-v1.js'), 'utf8'), context);
@@ -45,12 +45,26 @@ function permit(index, overrides = {}) {
 function nodesOf(node, tag) { return [node, ...node.children.filter(child => typeof child === 'object').flatMap(child => nodesOf(child, tag))].filter(child => !tag || child.tagName === tag.toUpperCase()); }
 
 test('every matching permit is accessible across pages, and counts, filters and export use the complete result', async () => {
-  const issued = Array.from({length: 55}, (_, index) => permit(index));
+  const overrides = [
+    {valuation: 123.45}, {classification: 'MULTIFAMILY', valuation: 0},
+    {classification: 'COMMERCIAL'}, {classification: 'RESIDENTIAL', valuation: '2.30'},
+  ];
+  const issued = Array.from({length: 55}, (_, index) => permit(index, overrides[index]));
   const input = [...issued, permit(56, {record_kind: 'planning', stage: 'application'}), permit(57, {issued_flag: false})];
   const b = await dashboard(input);
   assert.match(b.get('published').textContent, /55 published issued permits/);
   assert.match(b.get('published').textContent, /2 other published records/);
   assert.match(b.get('count').textContent, /55 matching issued permits · Showing 1–25/);
+  assert.equal(b.get('matching').textContent, '55');
+  assert.equal(b.get('single-family').textContent, '52');
+  assert.equal(b.get('multifamily').textContent, '1');
+  assert.equal(b.get('commercial').textContent, '1');
+  assert.equal(b.get('other-type').textContent, '1');
+  assert.equal(b.get('other-type-label').textContent, 'Other residential');
+  assert.equal(b.get('valuation').textContent, '$125.75');
+  assert.equal(b.get('valuation-coverage').textContent, 'Value reported for 3 of 55 records');
+  assert.match(b.get('updated').textContent, /MST/);
+  assert.equal(b.get('updated').datetime, '2026-12-12T12:00:00Z');
   const ids = [];
   for (let page = 0; page < 3; page++) {
     ids.push(...b.get('records').children.map(row => row.dataset.permitKey));
@@ -59,12 +73,15 @@ test('every matching permit is accessible across pages, and counts, filters and 
   assert.equal(new Set(ids).size, 55);
   assert.deepEqual([...ids].sort(), issued.map(record => record.key).sort());
   assert.match(b.get('count').textContent, /Showing 51–55/);
+  assert.equal(b.get('valuation').textContent, '$125.75');
   b.fire('export');
   assert.equal(b.exported().rows.length, 55);
   const idColumn = b.exported().headers.indexOf('key');
   assert.deepEqual(Array.from(b.exported().rows, row => row[idColumn]).sort(), issued.map(record => record.key).sort());
   b.get('issuer').value = 'Issuer B'; b.fire('issuer', 'input');
   assert.match(b.get('count').textContent, /27 matching issued permits · Showing 1–25/);
+  assert.equal(b.get('valuation').textContent, '$2.30');
+  assert.equal(b.get('valuation-coverage').textContent, 'Value reported for 2 of 27 records');
   b.get('search').value = 'no record matches this'; b.fire('search', 'input');
   assert.match(b.get('count').textContent, /0 matching issued permits · Showing 0–0/);
   if (b.geographic.enabled) b.geographic.city = 'Town B'; b.get('period').value = 'custom'; b.get('start').value = '2026-12-10';
@@ -101,6 +118,7 @@ test('stored report, dataset, and manual-search links retain their original evid
     : name.startsWith('New_Mexico') ? [['Rio Rancho', 'Open official report'], ['Albuquerque', 'Open official dataset']]
     : name.startsWith('California') ? [['San Diego', 'Open official dataset'], ['Irvine', 'Search official permits']]
     : name.startsWith('Arizona') ? [['Maricopa County', 'Open official workbook'], ['Scottsdale', 'Open official record']]
+    : name.startsWith('Alaska') ? [['City and Borough of Juneau', 'Open official record']]
     : [];
   const b = await dashboard(snapshot);
   for (const [issuer, label] of checks) {
@@ -114,4 +132,25 @@ test('stored report, dataset, and manual-search links retain their original evid
     }
   }
   assert.equal(new Set(snapshot.map(record => record.key)).size, snapshot.length);
+});
+
+
+test('direct legacy hashes open only the requested disclosure', async () => {
+  const b = await dashboard([permit(1)], '#subscriptions');
+  assert.equal(b.get('subscriptions').open, true);
+  assert.equal(b.get('coverage').open, undefined);
+  assert.equal(b.get('collector-health').open, undefined);
+  assert.equal(b.get('downloads').open, undefined);
+});
+
+
+test('reviewed planning coverage reports a planning date alongside the separate permit results', async () => {
+  const b = await dashboard([permit(1)], '', [{
+    issuer: 'City of Wasilla', record_kind: 'planning', status: 'manual',
+    latest_official_record_date: '2026-12-01', retained_count: 13,
+  }]);
+  assert.match(b.get('sources').textContent, /Manually reviewed coverage/);
+  assert.match(b.get('sources').textContent, /Latest official planning date2026-12-01/);
+  assert.match(b.get('source-coverage').textContent, /Planning activity/);
+  assert.equal(b.get('matching').textContent, '1');
 });

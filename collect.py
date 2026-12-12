@@ -92,13 +92,32 @@ def write_csv(path, fields, rows):
     write_text(path, stream.getvalue())
 
 
-def write_csv_reader(path, title):
+def write_csv_reader(path, title, *, link_planning_evidence=False):
     content = path.read_text(encoding="utf-8")
+    body = escape(content, quote=False)
+    if link_planning_evidence:
+        links = {}
+        for row in csv.DictReader(io.StringIO(content)):
+            evidence = row["source_url"]
+            base, _, page = evidence.rpartition("#")
+            if not re.fullmatch(r"page=[1-9]\d*", page) or re.search(r"[\x00-\x20]", evidence):
+                continue
+            try:
+                planning_reports.validate_source(base)
+            except ValueError:
+                continue
+            visible = escape(evidence, quote=False)
+            links[visible] = f'<a href="{escape(evidence)}">{visible}</a>'
+        if links:
+            # Source URL is the final field; match each approved whole value once.
+            alternatives = "|".join(re.escape(url) for url in sorted(links, key=len, reverse=True))
+            body = re.sub(r'(?<=[,"])(?:' + alternatives + r')(?="?(?:\n|$))',
+                          lambda hit: links[hit.group()], body)
     write_text(path.with_suffix(".csv.html"), (
         '<!doctype html><html lang="en"><meta charset="utf-8">'
         f'<title>{escape(title)}</title><h1>{escape(title)}</h1>'
         f'<p><a href="{escape(path.name)}">Download the original CSV</a></p>'
-        f'<pre>{escape(content, quote=False)}</pre></html>\n'
+        f'<pre>{body}</pre></html>\n'
     ))
 
 
@@ -405,7 +424,10 @@ def publish(public, data, config, rows, health):
         "report_months": sorted(months), "observations": planning,
     })
     write_csv(public / "data" / "planning.csv", planning_reports.FIELDS, planning)
-    write_csv_reader(public / "data" / "planning.csv", "Ketchikan Gateway Borough planning cases")
+    write_csv_reader(
+        public / "data" / "planning.csv", "Ketchikan Gateway Borough planning cases",
+        link_planning_evidence=True,
+    )
     write_csv_reader(public / "data" / "permits.csv", f"{config['issuer']} issued building permits")
     write_csv_reader(public / "data" / "source-health.csv", f"{config['issuer']} source health")
     write_feeds(public / "feeds", config, rows, health["source_url"])
@@ -414,6 +436,7 @@ def publish(public, data, config, rows, health):
     assets = dashboard.with_name("dashboard-assets")
     for name in (
         "permit-appearance-v1.js", "permit-ui-v1.css", "permit-ui-v1.js", "issued-dashboard-v1.js",
+        "permit-geography-v1.css", "permit-geography-v1.js",
     ):
         write_text(public / "assets" / name, (assets / name).read_text(encoding="utf-8"))
 

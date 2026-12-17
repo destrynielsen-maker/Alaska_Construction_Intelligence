@@ -6,13 +6,18 @@
   "source_url": "https://cityandboroughofjuneauak-energovweb.tylerhost.net/apps/selfservice#/search",
   "status": "successful",
   "freshness": "fresh",
-  "last_attempt_at": "2026-12-17T14:41:48+00:00",
-  "last_successful_refresh": "2026-12-17T14:41:48+00:00",
+  "last_attempt_at": "2026-12-17T18:34:18+00:00",
+  "last_successful_refresh": "2026-12-17T18:34:18+00:00",
   "latest_official_record_date": "2026-12-14",
   "latest_collected_record_date": "2026-12-14",
-  "coverage_start": "2026-11-18",
+  "coverage_start": "2026-09-19",
   "coverage_end": "2026-12-17",
-  "collected_count": 6,
-  "retained_count": 9,
-  "limitation": "New residential and commercial building permits from the City and Borough of Juneau Civic Access guest search with an explicit official issue date and issued or complete source status. Covers the City and Borough of Juneau. Repair, remodel, utility, right-of-way, trade and legacy conversion rows are excluded."
+  "collected_count": 26,
+  "retained_count": 26,
+  "limitation": "Rolling 90-day Juneau issue-date search for new residential and commercial buildings with matching work classes and Issued or Complete status. Excludes repairs, remodels, utilities, right-of-way, trades and legacy conversions. Residential subtype, units and contractor are unknown. Jobsite and city require an explicit Location address in the public search. Last successful search reconciled 274 public records across 11 pages. Latest issue across all types: 2026-12-16. Latest qualifying issue in that search: 2026-12-14. Retained permits without a verified jobsite: 2.",
+  "last_successful_search": {
+    "source_record_count": 274,
+    "source_page_count": 11,
+    "latest_source_issue_date": "2026-12-16"
+  }
 }

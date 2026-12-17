@@ -77,7 +77,15 @@ def permit_rows(snapshot, start, end):
     return collected
 
 
-def read_juneau_civic_access(config, start, end):
+def read_juneau_civic_access(config, start, end, *, summary=None):
     if config["source_url"] != SOURCE + "#/search":
         raise ValueError("Unexpected Juneau permit source URL")
-    return permit_rows(browser_snapshot(start, end), start, end)
+    snapshot = browser_snapshot(start, end)
+    rows = permit_rows(snapshot, start, end)
+    if summary is not None:
+        summary.update(
+            source_record_count=snapshot["count"],
+            source_page_count=snapshot["pages"],
+            latest_source_issue_date=max((r["IssueDate"][:10] for r in snapshot["records"]), default=None),
+        )
+    return rows

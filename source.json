@@ -9,7 +9,7 @@
   "date_field": "IssueDate",
   "date_format": "iso",
   "date_timezone": "America/Juneau",
-  "window_days": 30,
+  "window_days": 90,
   "fields": {
     "address": "SourceSiteAddress",
     "city": "SourceSiteCity",
@@ -17,7 +17,7 @@
     "project_name": "SourceProjectName",
     "source_status": "CaseStatus"
   },
-  "scope": "New residential and commercial building permits from the City and Borough of Juneau Civic Access guest search with an explicit official issue date and issued or complete source status. Covers the City and Borough of Juneau. Repair, remodel, utility, right-of-way, trade and legacy conversion rows are excluded.",
+  "scope": "Rolling 90-day Juneau issue-date search for new residential and commercial buildings with matching work classes and Issued or Complete status. Excludes repairs, remodels, utilities, right-of-way, trades and legacy conversions. Residential subtype, units and contractor are unknown. Jobsite and city require an explicit Location address in the public search.",
   "classification_field": "CaseType",
   "classification_by_value": {
     "Residential - NEW": "RESIDENTIAL",

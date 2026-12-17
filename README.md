@@ -1,6 +1,8 @@
 # Alaska Construction Intelligence
 
-The first collector covers City and Borough of Juneau. New residential and commercial building permits from the City and Borough of Juneau Civic Access guest search with an explicit official issue date and issued or complete source status. Covers the City and Borough of Juneau. Repair, remodel, utility, right-of-way, trade and legacy conversion rows are excluded.
+The City and Borough of Juneau collector searches the latest 90 local calendar days by official issue date. It accepts new residential and commercial buildings with matching work classes and Issued or Complete status. Repair, remodel, utility, right-of-way, trade and legacy conversion records are excluded.
+
+Source health distinguishes the latest issue across all guest search results from the latest qualifying building permit. A jobsite and municipality come only from a public search address marked Location. The collector never opens the participant-only Contacts or Locations tabs. Residential subtype, units and contractor remain unknown. First observation records when the feed acquired a permit, including older issues added during backfill.
 
 - [Dashboard](https://destrynielsen-maker.github.io/Alaska_Construction_Intelligence/)
 - [Permit JSON](https://destrynielsen-maker.github.io/Alaska_Construction_Intelligence/data/permits.json)

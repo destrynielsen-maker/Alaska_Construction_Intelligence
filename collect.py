@@ -295,13 +295,14 @@ def normalize(config, source, row, issued):
     }
 
 
-def pull(config, start, end, civil_timezone):
+def pull(config, start, end, civil_timezone, *, summary=None):
     from juneau_civic_access import read_juneau_civic_access
 
     readers = {"arcgis": read_arcgis, "csv": read_csv, "juneau_civic_access": read_juneau_civic_access}
     loader = readers[config["adapter"]]
     accepted = {}
-    for raw, source in loader(config, start, end):
+    options = {"summary": summary} if config["adapter"] == "juneau_civic_access" else {}
+    for raw, source in loader(config, start, end, **options):
         issued = official_date(raw[config["date_field"]], config, civil_timezone)
         if issued is None or not start <= issued <= end:
             continue
@@ -464,8 +465,9 @@ def run(config, data, public, as_of=None, acceptance=False, timestamp=None):
     retained = {row["key"]: row for row in saved["permits"]}
     previous_health = load_json(data / "source-health.json", {})
     error = None
+    summary = {}
     try:
-        collected = pull(config, start, end, civil_timezone)
+        collected = pull(config, start, end, civil_timezone, summary=summary)
         check_controls(config, collected, start, end)
     except (OSError, KeyError, ValueError, RuntimeError, csv.Error) as failure:
         if acceptance or not (data / "permits.json").is_file():
@@ -475,6 +477,20 @@ def run(config, data, public, as_of=None, acceptance=False, timestamp=None):
     history = merge_history(retained, collected, attempted)
     rows = sorted(history.values(), key=lambda item: (item["issue_date"], item["key"]), reverse=True)
     health = make_health(config, previous_health, history, collected, start, end, attempted, error)
+    if config["adapter"] == "juneau_civic_access":
+        # A failed attempt must not advance any of the three source-level facts.
+        if error:
+            summary = previous_health.get("last_successful_search", {})
+        if summary:
+            health["last_successful_search"] = summary
+            health["limitation"] += (
+                f" Last successful search reconciled {summary['source_record_count']} public records "
+                f"across {summary['source_page_count']} pages. Latest issue across all types: "
+                f"{summary['latest_source_issue_date'] or 'none'}. Latest qualifying issue in that search: "
+                f"{health['latest_collected_record_date'] or 'none'}."
+            )
+        missing = sum(not row.get("address") for row in rows)
+        health["limitation"] += f" Retained permits without a verified jobsite: {missing}."
     publish(public, data, config, rows, health)
     return health
 

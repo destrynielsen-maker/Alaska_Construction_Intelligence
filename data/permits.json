@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "state": "AK",
-  "generated_at": "2026-12-17T22:41:27+00:00",
+  "generated_at": "2026-12-18T14:41:38+00:00",
   "permits": [
     {
       "key": "AK:CITY AND BOROUGH OF JUNEAU:BLD20260552",
@@ -29,7 +29,7 @@
       "source_name": "City and Borough of Juneau Civic Access public permit search",
       "source_url": "https://cityandboroughofjuneauak-energovweb.tylerhost.net/apps/selfservice#/permit/a5b999a1-267c-4fa6-b134-96c43e9bd134",
       "first_observed_at": "2026-12-14T22:43:05+00:00",
-      "last_observed_at": "2026-12-17T22:41:27+00:00",
+      "last_observed_at": "2026-12-18T14:41:38+00:00",
       "revisions": []
     },
     {
@@ -58,7 +58,7 @@
       "source_name": "City and Borough of Juneau Civic Access public permit search",
       "source_url": "https://cityandboroughofjuneauak-energovweb.tylerhost.net/apps/selfservice#/permit/7660be32-20ec-4be5-ab9b-f1a9acdf693b",
       "first_observed_at": "2026-12-05T21:43:13+00:00",
-      "last_observed_at": "2026-12-17T22:41:27+00:00",
+      "last_observed_at": "2026-12-18T14:41:38+00:00",
       "revisions": []
     },
     {
@@ -87,7 +87,7 @@
       "source_name": "City and Borough of Juneau Civic Access public permit search",
       "source_url": "https://cityandboroughofjuneauak-energovweb.tylerhost.net/apps/selfservice#/permit/e3bb94e8-6473-4b2f-84f3-707f45a3f05a",
       "first_observed_at": "2026-12-05T21:43:13+00:00",
-      "last_observed_at": "2026-12-17T22:41:27+00:00",
+      "last_observed_at": "2026-12-18T14:41:38+00:00",
       "revisions": []
     },
     {
@@ -116,7 +116,7 @@
       "source_name": "City and Borough of Juneau Civic Access public permit search",
       "source_url": "https://cityandboroughofjuneauak-energovweb.tylerhost.net/apps/selfservice#/permit/a626492e-aeb0-46cb-b35a-8d755dad4c08",
       "first_observed_at": "2026-12-05T21:43:13+00:00",
-      "last_observed_at": "2026-12-17T22:41:27+00:00",
+      "last_observed_at": "2026-12-18T14:41:38+00:00",
       "revisions": []
     },
     {
@@ -145,7 +145,7 @@
       "source_name": "City and Borough of Juneau Civic Access public permit search",
       "source_url": "https://cityandboroughofjuneauak-energovweb.tylerhost.net/apps/selfservice#/permit/234e3f6a-5094-4bfc-af18-8acfb4135498",
       "first_observed_at": "2026-12-05T21:43:13+00:00",
-      "last_observed_at": "2026-12-17T22:41:27+00:00",
+      "last_observed_at": "2026-12-18T14:41:38+00:00",
       "revisions": []
     },
     {
@@ -174,7 +174,7 @@
       "source_name": "City and Borough of Juneau Civic Access public permit search",
       "source_url": "https://cityandboroughofjuneauak-energovweb.tylerhost.net/apps/selfservice#/permit/847b2466-8e37-43b1-99aa-e8569ab87ac7",
       "first_observed_at": "2026-12-05T21:43:13+00:00",
-      "last_observed_at": "2026-12-17T22:41:27+00:00",
+      "last_observed_at": "2026-12-18T14:41:38+00:00",
       "revisions": []
     },
     {
@@ -203,7 +203,7 @@
       "source_name": "City and Borough of Juneau Civic Access public permit search",
       "source_url": "https://cityandboroughofjuneauak-energovweb.tylerhost.net/apps/selfservice#/permit/95469ab2-ec4f-4115-be3e-e0b626085c29",
       "first_observed_at": "2026-12-05T21:43:13+00:00",
-      "last_observed_at": "2026-12-17T22:41:27+00:00",
+      "last_observed_at": "2026-12-18T14:41:38+00:00",
       "revisions": []
     },
     {
@@ -232,7 +232,7 @@
       "source_name": "City and Borough of Juneau Civic Access public permit search",
       "source_url": "https://cityandboroughofjuneauak-energovweb.tylerhost.net/apps/selfservice#/permit/a3c89947-226a-4c16-b243-b9cb4f1f3f3e",
       "first_observed_at": "2026-12-05T21:43:13+00:00",
-      "last_observed_at": "2026-12-17T22:41:27+00:00",
+      "last_observed_at": "2026-12-18T14:41:38+00:00",
       "revisions": []
     },
     {
@@ -261,7 +261,7 @@
       "source_name": "City and Borough of Juneau Civic Access public permit search",
       "source_url": "https://cityandboroughofjuneauak-energovweb.tylerhost.net/apps/selfservice#/permit/9538b722-1b95-4c29-9bd0-76e92f98b1e2",
       "first_observed_at": "2026-12-05T21:43:13+00:00",
-      "last_observed_at": "2026-12-17T22:41:27+00:00",
+      "last_observed_at": "2026-12-18T14:41:38+00:00",
       "revisions": []
     },
     {
@@ -290,7 +290,7 @@
       "source_name": "City and Borough of Juneau Civic Access public permit search",
       "source_url": "https://cityandboroughofjuneauak-energovweb.tylerhost.net/apps/selfservice#/permit/259c5987-19b0-4259-8dec-574b1469668e",
       "first_observed_at": "2026-12-17T18:34:18+00:00",
-      "last_observed_at": "2026-12-17T22:41:27+00:00",
+      "last_observed_at": "2026-12-18T14:41:38+00:00",
       "revisions": []
     },
     {
@@ -319,7 +319,7 @@
       "source_name": "City and Borough of Juneau Civic Access public permit search",
       "source_url": "https://cityandboroughofjuneauak-energovweb.tylerhost.net/apps/selfservice#/permit/9cfd693a-f392-48d8-9b95-b6f768b6cdf9",
       "first_observed_at": "2026-12-17T18:34:18+00:00",
-      "last_observed_at": "2026-12-17T22:41:27+00:00",
+      "last_observed_at": "2026-12-18T14:41:38+00:00",
       "revisions": []
     },
     {
@@ -348,7 +348,7 @@
       "source_name": "City and Borough of Juneau Civic Access public permit search",
       "source_url": "https://cityandboroughofjuneauak-energovweb.tylerhost.net/apps/selfservice#/permit/589ca8ab-e9c0-4dd6-b61e-98f50b705b10",
       "first_observed_at": "2026-12-17T18:34:18+00:00",
-      "last_observed_at": "2026-12-17T22:41:27+00:00",
+      "last_observed_at": "2026-12-18T14:41:38+00:00",
       "revisions": []
     },
     {
@@ -377,7 +377,7 @@
       "source_name": "City and Borough of Juneau Civic Access public permit search",
       "source_url": "https://cityandboroughofjuneauak-energovweb.tylerhost.net/apps/selfservice#/permit/849328d4-3f97-49d7-ae79-867755290704",
       "first_observed_at": "2026-12-17T18:34:18+00:00",
-      "last_observed_at": "2026-12-17T22:41:27+00:00",
+      "last_observed_at": "2026-12-18T14:41:38+00:00",
       "revisions": []
     },
     {
@@ -406,7 +406,7 @@
       "source_name": "City and Borough of Juneau Civic Access public permit search",
       "source_url": "https://cityandboroughofjuneauak-energovweb.tylerhost.net/apps/selfservice#/permit/9a21293b-e7d7-40d7-b858-f9cc3f56a1bb",
       "first_observed_at": "2026-12-17T18:34:18+00:00",
-      "last_observed_at": "2026-12-17T22:41:27+00:00",
+      "last_observed_at": "2026-12-18T14:41:38+00:00",
       "revisions": []
     },
     {
@@ -435,7 +435,7 @@
       "source_name": "City and Borough of Juneau Civic Access public permit search",
       "source_url": "https://cityandboroughofjuneauak-energovweb.tylerhost.net/apps/selfservice#/permit/077c45bb-1939-49c6-a823-d43c004bb88f",
       "first_observed_at": "2026-12-17T18:34:18+00:00",
-      "last_observed_at": "2026-12-17T22:41:27+00:00",
+      "last_observed_at": "2026-12-18T14:41:38+00:00",
       "revisions": []
     },
     {
@@ -464,7 +464,7 @@
       "source_name": "City and Borough of Juneau Civic Access public permit search",
       "source_url": "https://cityandboroughofjuneauak-energovweb.tylerhost.net/apps/selfservice#/permit/03ec8016-51a3-41f4-8e53-ca1062192b1c",
       "first_observed_at": "2026-12-17T18:34:18+00:00",
-      "last_observed_at": "2026-12-17T22:41:27+00:00",
+      "last_observed_at": "2026-12-18T14:41:38+00:00",
       "revisions": []
     },
     {
@@ -493,7 +493,7 @@
       "source_name": "City and Borough of Juneau Civic Access public permit search",
       "source_url": "https://cityandboroughofjuneauak-energovweb.tylerhost.net/apps/selfservice#/permit/91874456-5401-4695-9f75-a8f273690edc",
       "first_observed_at": "2026-12-17T18:34:18+00:00",
-      "last_observed_at": "2026-12-17T22:41:27+00:00",
+      "last_observed_at": "2026-12-18T14:41:38+00:00",
       "revisions": []
     },
     {
@@ -522,7 +522,7 @@
       "source_name": "City and Borough of Juneau Civic Access public permit search",
       "source_url": "https://cityandboroughofjuneauak-energovweb.tylerhost.net/apps/selfservice#/permit/3a6ed136-ed06-44c8-a825-ba1e8b592f0d",
       "first_observed_at": "2026-12-17T18:34:18+00:00",
-      "last_observed_at": "2026-12-17T22:41:27+00:00",
+      "last_observed_at": "2026-12-18T14:41:38+00:00",
       "revisions": []
     },
     {
@@ -551,7 +551,7 @@
       "source_name": "City and Borough of Juneau Civic Access public permit search",
       "source_url": "https://cityandboroughofjuneauak-energovweb.tylerhost.net/apps/selfservice#/permit/53955a92-2ebb-40c0-965c-4843e190327c",
       "first_observed_at": "2026-12-17T18:34:18+00:00",
-      "last_observed_at": "2026-12-17T22:41:27+00:00",
+      "last_observed_at": "2026-12-18T14:41:38+00:00",
       "revisions": []
     },
     {
@@ -580,7 +580,7 @@
       "source_name": "City and Borough of Juneau Civic Access public permit search",
       "source_url": "https://cityandboroughofjuneauak-energovweb.tylerhost.net/apps/selfservice#/permit/b2d37aeb-df66-4171-83d9-e8c7e3ec2ac9",
       "first_observed_at": "2026-12-17T18:34:18+00:00",
-      "last_observed_at": "2026-12-17T22:41:27+00:00",
+      "last_observed_at": "2026-12-18T14:41:38+00:00",
       "revisions": []
     },
     {
@@ -609,7 +609,7 @@
       "source_name": "City and Borough of Juneau Civic Access public permit search",
       "source_url": "https://cityandboroughofjuneauak-energovweb.tylerhost.net/apps/selfservice#/permit/00686465-4af8-4a45-9b25-95ad3c659118",
       "first_observed_at": "2026-12-17T18:34:18+00:00",
-      "last_observed_at": "2026-12-17T22:41:27+00:00",
+      "last_observed_at": "2026-12-18T14:41:38+00:00",
       "revisions": []
     },
     {
@@ -667,7 +667,7 @@
       "source_name": "City and Borough of Juneau Civic Access public permit search",
       "source_url": "https://cityandboroughofjuneauak-energovweb.tylerhost.net/apps/selfservice#/permit/dbc3e488-0df6-4f47-bed2-5cb3a2c57059",
       "first_observed_at": "2026-12-17T18:34:18+00:00",
-      "last_observed_at": "2026-12-17T22:41:27+00:00",
+      "last_observed_at": "2026-12-18T14:41:38+00:00",
       "revisions": []
     },
     {
@@ -696,7 +696,7 @@
       "source_name": "City and Borough of Juneau Civic Access public permit search",
       "source_url": "https://cityandboroughofjuneauak-energovweb.tylerhost.net/apps/selfservice#/permit/18b962b5-a1cc-4c05-aa5c-f3b00342a715",
       "first_observed_at": "2026-12-17T18:34:18+00:00",
-      "last_observed_at": "2026-12-17T22:41:27+00:00",
+      "last_observed_at": "2026-12-18T14:41:38+00:00",
       "revisions": []
     },
     {
@@ -725,7 +725,7 @@
       "source_name": "City and Borough of Juneau Civic Access public permit search",
       "source_url": "https://cityandboroughofjuneauak-energovweb.tylerhost.net/apps/selfservice#/permit/23cf9348-9e79-43b3-91f5-535f640b01b0",
       "first_observed_at": "2026-12-17T18:34:18+00:00",
-      "last_observed_at": "2026-12-17T22:41:27+00:00",
+      "last_observed_at": "2026-12-18T14:41:38+00:00",
       "revisions": []
     },
     {
@@ -754,7 +754,7 @@
       "source_name": "City and Borough of Juneau Civic Access public permit search",
       "source_url": "https://cityandboroughofjuneauak-energovweb.tylerhost.net/apps/selfservice#/permit/97413861-da78-4e88-a32f-6cc473bd5997",
       "first_observed_at": "2026-12-17T18:34:18+00:00",
-      "last_observed_at": "2026-12-17T22:41:27+00:00",
+      "last_observed_at": "2026-12-18T14:41:38+00:00",
       "revisions": []
     }
   ]
